@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Reservation — Advanced Full-Stack DSA Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark">🚌</div>
+                <div>
+                    <h1>Bus Reservation <span class="version">v2</span></h1>
+                    <p>Multi-bus fleet · PNR e-tickets · FIFO waiting list · live updates</p>
+                </div>
+            </div>
+            <div class="top-right">
+                <span id="serverStatus" class="server-status connecting">● Connecting…</span>
+                <div class="badge">FULL STACK + SSE</div>
+            </div>
+        </header>
+
+        <section class="fleet-panel">
+            <div class="panel-head">
+                <div>
+                    <div class="section-label">CHOOSE YOUR SERVICE</div>
+                    <h2>Available buses</h2>
+                </div>
+                <button id="resetAllBtn" class="btn tiny ghost">↺ Reset entire fleet</button>
+            </div>
+            <div class="bus-tabs" id="busTabs"></div>
+        </section>
+
+        <section class="stat-grid" aria-label="Bus statistics">
+            <div class="stat">
+                <div class="stat-icon blue">🚌</div>
+                <div><span class="stat-label">Total seats</span><span class="stat-value" id="statTotal">—</span></div>
+            </div>
+            <div class="stat">
+                <div class="stat-icon red">🎫</div>
+                <div><span class="stat-label">Booked</span><span class="stat-value" id="statBooked">—</span></div>
+            </div>
+            <div class="stat">
+                <div class="stat-icon green">💺</div>
+                <div><span class="stat-label">Available</span><span class="stat-value" id="statAvailable">—</span></div>
+            </div>
+            <div class="stat">
+                <div class="stat-icon amber">⏳</div>
+                <div><span class="stat-label">Waiting</span><span class="stat-value" id="statWaiting">—</span></div>
+            </div>
+        </section>
+
+        <main class="workspace">
+            <section class="card bus-card">
+                <div class="card-head">
+                    <div>
+                        <h2 id="seatTitle">Seat Layout</h2>
+                        <p class="subtitle" id="busRouteLabel">—</p>
+                    </div>
+                    <div class="legend">
+                        <span><i class="seat-swatch available"></i> Available</span>
+                        <span><i class="seat-swatch booked"></i> Booked</span>
+                    </div>
+                </div>
+                <p class="hint">Click a booked seat to view / print its e-ticket (PNR).</p>
+
+                <div class="bus-shell">
+                    <div class="bus-nose">
+                        <div class="windshield"></div>
+                        <div class="mirror left"></div>
+                        <div class="mirror right"></div>
+                        <div class="driver-zone">
+                            <div class="steering">◎</div>
+                            <div class="driver-seat">DRIVER</div>
+                        </div>
+                        <div class="entry-door"><span>ENTRY</span></div>
+                    </div>
+
+                    <div class="bus-body">
+                        <div class="side-window left"></div>
+                        <div class="side-window right"></div>
+                        <div class="aisle"><span>AISLE</span></div>
+                        <div class="seat-grid" id="seatGrid"></div>
+                    </div>
+
+                    <div class="bus-tail"><span>◀ REAR OF BUS ▶</span></div>
+                </div>
+
+                <div class="booking-details">
+                    <h3>On-board passengers</h3>
+                    <div id="bookingDetails" class="details-list"></div>
+                </div>
+            </section>
+
+            <aside class="side">
+                <section class="card action-card">
+                    <div class="action-head"><span class="action-icon">🎫</span><h2>Book a Ticket</h2></div>
+                    <form id="bookForm">
+                        <label for="bookName">Passenger name</label>
+                        <input id="bookName" type="text" placeholder="e.g. Alice" maxlength="50" required>
+
+                        <label for="bookPhone">Phone number</label>
+                        <input id="bookPhone" type="tel" placeholder="e.g. 9876543210" maxlength="15" required>
+
+                        <button type="submit" class="btn primary">Book seat →</button>
+                    </form>
+                    <p class="note" id="bookNote"></p>
+                </section>
+
+                <section class="card action-card">
+                    <div class="action-head"><span class="action-icon cancel">✖</span><h2>Cancel a Ticket</h2></div>
+                    <form id="cancelForm">
+                        <label for="cancelSeat">Seat number</label>
+                        <input id="cancelSeat" type="number" min="1" placeholder="e.g. 5" required>
+                        <button type="submit" class="btn danger">Cancel ticket</button>
+                    </form>
+                    <p class="note">Freed seat goes to the <strong>first</strong> waiting passenger (FIFO).</p>
+                </section>
+
+                <section class="card action-card">
+                    <div class="action-head"><span class="action-icon search">🔍</span><h2>Find Passenger</h2></div>
+                    <form id="searchForm">
+                        <label for="searchName">Name</label>
+                        <input id="searchName" type="text" placeholder="e.g. Alice" maxlength="50" required>
+                        <button type="submit" class="btn secondary">Search</button>
+                    </form>
+                </section>
+            </aside>
+        </main>
+
+        <section class="card queue-card">
+            <div class="card-head">
+                <div>
+                    <h2 id="queueTitle">Waiting List <small>(Circular Queue)</small></h2>
+                    <p class="subtitle">FIFO lane — first passenger in line gets the next cancelled seat</p>
+                </div>
+                <div class="actions">
+                    <button id="demoBtn" class="btn small secondary">⚡ Load FIFO demo</button>
+                    <button id="resetBtn" class="btn small ghost">↺ Reset this bus</button>
+                </div>
+            </div>
+            <div class="queue-meta-bar">
+                front: <b id="qFront">—</b> &nbsp;|&nbsp; rear: <b id="qRear">—</b> &nbsp;|&nbsp;
+                count: <b id="qCount">—</b> &nbsp;|&nbsp; capacity: <b id="qCap">—</b>
+            </div>
+            <div class="queue-lane" id="queueView"></div>
+        </section>
+
+        <div class="bottom-grid">
+            <section class="card">
+                <h2>Transaction History <small>(persisted)</small></h2>
+                <ul class="log" id="historyList"></ul>
+            </section>
+            <section class="card">
+                <h2>Activity Log</h2>
+                <ul class="log" id="log"></ul>
+            </section>
+        </div>
+
+        <footer>
+            Frontend: HTML/CSS/JS + EventSource · Backend: Node.js REST API · Storage: data/state.json · Tests: node:test
+        </footer>
+    </div>
+
+    <!-- E-ticket modal -->
+    <div id="ticketModal" class="modal hidden">
+        <div class="modal-card ticket" id="ticketCard">
+            <button id="closeModal" class="modal-close" aria-label="Close">×</button>
+            <div class="ticket-top">
+                <div class="ticket-brand">🚌 BUS TICKET</div>
+                <div class="ticket-pnr" id="ticketPnr">—</div>
+            </div>
+            <h2 id="ticketBus">—</h2>
+            <p class="ticket-route" id="ticketRoute">—</p>
+            <div class="ticket-grid">
+                <div><span>Passenger</span><b id="ticketName">—</b></div>
+                <div><span>Seat no.</span><b id="ticketSeat">—</b></div>
+                <div><span>Phone</span><b id="ticketPhone">—</b></div>
+                <div><span>Booked at</span><b id="ticketTime">—</b></div>
+            </div>
+            <div class="barcode"></div>
+            <div class="ticket-foot">Show this ticket at boarding · Non-transferable</div>
+            <button id="printTicket" class="btn primary">🖨 Print ticket</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

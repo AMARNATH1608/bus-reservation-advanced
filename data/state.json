@@ -1,0 +1,599 @@
+{
+  "version": 2,
+  "buses": [
+    {
+      "id": "BUS101",
+      "name": "City Express",
+      "route": "Chennai → Bengaluru",
+      "capacity": 20,
+      "waitCapacity": 8,
+      "seats": [
+        {
+          "seatNo": 1,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 2,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 3,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 4,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 5,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 6,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 7,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 8,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 9,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 10,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 11,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 12,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 13,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 14,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 15,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 16,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 17,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 18,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 19,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 20,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        }
+      ],
+      "queueItems": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "front": 0,
+      "rear": -1,
+      "count": 0
+    },
+    {
+      "id": "BUS102",
+      "name": "Super Fast",
+      "route": "Bengaluru → Hyderabad",
+      "capacity": 24,
+      "waitCapacity": 10,
+      "seats": [
+        {
+          "seatNo": 1,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 2,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 3,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 4,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 5,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 6,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 7,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 8,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 9,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 10,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 11,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 12,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 13,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 14,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 15,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 16,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 17,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 18,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 19,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 20,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 21,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 22,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 23,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 24,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        }
+      ],
+      "queueItems": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "front": 0,
+      "rear": -1,
+      "count": 0
+    },
+    {
+      "id": "BUS103",
+      "name": "Night Rider",
+      "route": "Hyderabad → Chennai",
+      "capacity": 16,
+      "waitCapacity": 6,
+      "seats": [
+        {
+          "seatNo": 1,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 2,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 3,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 4,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 5,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 6,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 7,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 8,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 9,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 10,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 11,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 12,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 13,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 14,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 15,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        },
+        {
+          "seatNo": 16,
+          "booked": false,
+          "name": "",
+          "phone": "",
+          "pnr": "",
+          "bookedAt": null
+        }
+      ],
+      "queueItems": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "front": 0,
+      "rear": -1,
+      "count": 0
+    }
+  ],
+  "history": [
+    {
+      "id": "mxocclvmzd1x",
+      "time": "2026-12-15T06:49:19.042Z",
+      "type": "info",
+      "busId": "BUS103",
+      "busName": "Night Rider",
+      "message": "Night Rider was reset — all seats and its waiting list cleared."
+    },
+    {
+      "id": "mxocc8a9na15",
+      "time": "2026-12-15T06:49:01.425Z",
+      "type": "info",
+      "busId": "BUS103",
+      "busName": "Night Rider",
+      "seatNo": 2,
+      "pnr": null,
+      "message": "[CANCELLED] sandhiya's ticket removed. Seat 2 is now available."
+    },
+    {
+      "id": "mxocbayfd65z",
+      "time": "2026-12-15T06:48:18.231Z",
+      "type": "success",
+      "busId": "BUS103",
+      "busName": "Night Rider",
+      "seatNo": 2,
+      "pnr": "PNR-40D821",
+      "message": "[BOOKED] sandhiya got seat 2 — PNR PNR-40D821."
+    },
+    {
+      "id": "mxocaqqlgzst",
+      "time": "2026-12-15T06:47:52.029Z",
+      "type": "success",
+      "busId": "BUS103",
+      "busName": "Night Rider",
+      "seatNo": 1,
+      "pnr": "PNR-6BD214",
+      "message": "[BOOKED] gowtham got seat 1 — PNR PNR-6BD214."
+    },
+    {
+      "id": "mxncji852ya2",
+      "time": "2026-12-14T14:06:54.725Z",
+      "type": "info",
+      "busName": "All buses",
+      "message": "Entire fleet was reset."
+    }
+  ],
+  "updatedAt": "2026-12-15T06:49:19.042Z"
+}

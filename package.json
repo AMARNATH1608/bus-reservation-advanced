@@ -1,0 +1,16 @@
+{
+  "name": "bus-reservation-advanced",
+  "version": "2.0.0",
+  "description": "Advanced full-stack DSA project — multi-bus fleet, PNR e-tickets, circular-queue waiting lists, live SSE updates and automated tests",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "keywords": ["dsa", "queue", "arrays", "fullstack", "sse", "pnr", "bus-reservation"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
